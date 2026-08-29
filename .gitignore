@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment
+.env
+
+# Data / storage
+data/chroma/*
+!data/chroma/.gitkeep
+sample_data/*.pdf
+sample_data/*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Downloaded Swagger UI assets (re-fetchable, ~1.7MB)
+app/static/swagger-ui-bundle.js
+app/static/swagger-ui-standalone-preset.js
+app/static/swagger-ui.css
+app/static/favicon-32x32.png

@@ -1,0 +1,18 @@
+services:
+  hybrid-rag:
+    build: .
+    container_name: hybrid-rag-qwen3
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Persist ChromaDB across container restarts
+      - ./data/chroma:/app/data/chroma
+      - ./sample_data:/app/sample_data:ro
+    # Ollama runs on the host; reach it via host.docker.internal
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
